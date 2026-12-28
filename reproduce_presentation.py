@@ -83,10 +83,10 @@ lo_ci,hi_ci = map(float,ci_raw.split("[")[1].split("]")[0].split(","))
 def label(pair):
     beta,p = pair
     stars = "***" if p < .001 else "**" if p < .01 else "*" if p < .05 else ""
-    return f"{beta:.3f}{stars}".replace("-","−")
+    return f"{beta:+.3f}{stars}".replace("-","−")
 def interaction_label(j,coef,pval):
     result = "p < 0.001" if pval < .001 else f"p = {pval:.3f}"
-    return (f"H3{'ab'[j]}     β = {coef:.3f}     "+result).replace("-","−")
+    return (f"H3{'ab'[j]}     β = {coef:+.3f}     "+result).replace("-","−")
 
 navy='#153752';teal='#006756';blue='#1C558C';ochre='#9D4225';purple='#62457E';slate='#3D5268';grid='#C7D2D9';ink='#172B3B'
 def begin(n,h,title):
@@ -149,7 +149,7 @@ arrow([(95,92),(347.5,92)],navy)
 text(222,78,'Direct effect   c′ = '+label(cp),10.3,navy)
 text(222,104,'Total effect   c = '+label(total),10.3,navy)
 text(223,51,'c = c′ + a × b',10.1,slate,False)
-box(2,123,446,29,teal,'#F2F9F7',[(14,f"Indirect effect   a × b = {indirect:.3f}          95% bootstrap CI [{lo_ci:.3f}, {hi_ci:.3f}]",10.4,1)])
+box(2,123,446,29,teal,'#F2F9F7',[(14,f"Indirect effect   a × b = {indirect:+.3f}          95% bootstrap CI [{lo_ci:.3f}, {hi_ci:.3f}]",10.4,1)])
 c.showPage();c.save()
 plt.rcParams.update({'pdf.fonttype':42,'font.family':family,'font.size':9.3,'text.color':ink,'axes.labelcolor':ink,'xtick.color':ink,'ytick.color':ink,'axes.unicode_minus':True,'axes.spines.top':False,'axes.spines.right':False,'axes.linewidth':.7,'axes.edgecolor':slate,'xtick.major.size':2.3,'ytick.major.size':2.3,'legend.frameon':False})
 def pdf(fig,n,title):
@@ -166,7 +166,7 @@ for i,(lo,hi,b,p) in enumerate(slopes):
  ax.grid(axis='y',color=grid,linewidth=.45,linestyle=':',zorder=-2)
  fig.text(mid,.957,['(a)  Substantive digitalization','(b)  Strategic digitalization'][i],weight='bold',ha='center',size=10.4,color=navy)
  fig.text(mid,.883,interaction_label(i,b,p),ha='center',size=9.4)
- fig.text(mid,.823,('Slopes    %.3f  (low)     %.3f  (high)'%(lo,hi)).replace('-','−'),ha='center',size=9.1)
+ fig.text(mid,.823,('Slopes    %+.3f  (low)     %+.3f  (high)'%(lo,hi)).replace('-','−'),ha='center',size=9.1)
 fig.text(.013,.511,'Digitalization (standardized)',rotation=90,ha='center',va='center',size=9.6)
 fig.text(.519,.114,'ESG performance (standardized)',ha='center',size=9.7)
 fig.legend(*ax.get_legend_handles_labels(),loc='lower center',bbox_to_anchor=(.516,-.005),ncol=2,columnspacing=2.5,handlelength=3.2,fontsize=9.4)

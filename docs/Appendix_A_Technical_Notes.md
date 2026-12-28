@@ -20,9 +20,13 @@ All structural coefficients are declared in the `TARGETS` dictionary at the top 
 `simulate.py` — a single source of truth. `tableA2_imposed_parameters.csv` is written
 directly from it.
 
-Key values: SD_ESG .110 · SD_Myopia −.082 · SD_IndivF .300 · SD_FC −.188 ·
-SD_ESGxMyopia −.058 · SD_ESGxIndivF .115 · StD_ESG .043 · StD_ESGxMyopia .037 ·
-OP_SubstDig .549 · **FC_ESG −.180** (H1c, encoded ex ante) · FC_SAindex .600.
+Table A2 reports the imposed structural coefficients. Selected values are
+SD_ESG +0.110, SD_Myopia −0.082, SD_IndivF +0.300, SD_FC −0.188,
+SD_ESGxMyopia −0.058, SD_ESGxIndivF +0.115, StD_ESG +0.043,
+StD_ESGxMyopia +0.037, OP_SubstDig +0.549, FC_ESG −0.180 and FC_SAindex +0.600.
+In Fig. 1, H4 labels the interaction SD_ESGxIndivF. The main effect SD_IndivF
+has no hypothesis label. Table 5 gives the fitted coefficients in Model 2,
++0.162 and +0.267, respectively. The two coefficients serve different roles.
 
 These values are unchanged in v2.1. No imposed parameter, distribution or structural
 equation was altered between v2.0 and v2.1.
@@ -35,13 +39,13 @@ equation was altered between v2.0 and v2.1.
    ROA ~ N(.045,.060²); Leverage ~ Beta(2,3). Mutually independent by construction.
 2. **Financing constraints** — SA index (Hadlock & Pierce 2010):
    `SA = −0.737·ln(Size) + 0.043·ln(Size)² − 0.040·Age`;
-   then `FC = .600·z(SA) + (−.180)·z(ESG) + ε`, ε ~ N(0,.55²).
+   then `FC = +0.600·z(SA) − 0.180·z(ESG) + ε`, ε ~ N(0,.55²).
    The ESG→FC path is encoded **explicitly and ex ante**; it did not exist in v1.0.
 3. **Endogenous constructs** — structural equations with the imposed coefficients and
    residual SDs σ(SubstDig)=.92, σ(StratDig)=.96, σ(OpPerf)=.80.
 4. **Measurement layer (check only)** — `x_ij = λ·L_i + √(1−λ²)·ε_ij`, λ ≈ .74–.82.
 5. **Interactions** — z-standardised products of standardised constituents.
-   This standardisation matters for interpretation and is discussed in A.6.
+   This standardisation matters for interpretation and is discussed in A.8.
 
 ## A.4 Monte Carlo performance and power
 
@@ -49,18 +53,22 @@ Each coefficient is perturbed **independently** by Uniform(0.8, 1.2) over 500
 replications. Reported per hypothesis: imposed mean, recovered mean, bias, RMSE,
 empirical power, 95% CI coverage.
 
-Recovery is unbiased for all seven paths (|bias| ≤ .005, coverage .940–.962), H1c
+Absolute bias is small for all seven paths (|bias| ≤ .005, coverage .940–.962), H1c
 included (bias 0.001, RMSE 0.030, coverage 0.944). Releases before v2.2 reported H1c
 as an exception; that figure came from a scale mismatch in the evaluation, corrected
 in v2.2 and explained in A.7.
 
-**Empirical power at n = 500:** H1a .65 · H1b .19 · H1c 1.00 · H2 1.00 ·
-H3a .27 · H3b .13 · H4 .74.
+**Table A3.** Empirical power at n = 500 with varying coefficients is 0.648 for H1a,
+0.194 for H1b, 1.000 for H1c (path a), 1.000 for H2, 0.266 for H3a, 0.134 for H3b
+and 0.742 for H4. Table 9 uses these values. Table 8 assesses a × b separately.
 
-**Power curve** (`tableA4_power_curve.csv`) shows the interactions need roughly
-n ≈ 2,000–4,000 to reach conventional power. Consequently Table 9 decisions are
-**power-aware**: significance in a single draw is not treated as reliable recovery
-when power is below .80.
+**Table A4 and Fig. 4.** The power curve uses 300 replications per sample size
+with fixed coefficients. Among the sample sizes examined, power for H3a first
+exceeds 0.80 at n = 4,000 (0.980, up from 0.753 at n = 2,000). H3b remains
+below 0.80 at n = 4,000 (0.673). H4 reaches 0.983 at n = 1,000. The H1c
+(path a) and H2 curves coincide at 1.000. The source is `tableA4_power_curve.csv`.
+Tables A2–A4 follow the numbering of the source files. The manuscript uses
+A.2, A.3 and A.4 for appendix sections.
 
 ---
 
@@ -116,27 +124,27 @@ realised residual is `|c − (c′ + a·b)| = 2.2e-16`, i.e. machine precision.
 
 | Quantity | Estimate |
 |---|---|
-| `c` total | **0.20864** |
+| `c` total | **+0.20864** |
 | `a` ESG → FC | **−0.21237** |
 | `b` FC → SubstDig | **−0.17492** |
-| `c′` direct | **0.17149** |
-| `a·b` indirect | **0.03715** |
-| `c′ + a·b` | **0.20864** |
+| `c′` direct | **+0.17149** |
+| `a·b` indirect | **+0.03715** |
+| `c′ + a·b` | **+0.20864** |
 | Proportion mediated | **17.8%** |
 
-The bootstrap of `a·b` uses the same two equations, so the interval refers to the same
-quantity as the point estimate: 5,000 resamples give 0.0369 with a 95% percentile
-interval of [0.0100, 0.0690].
+The sample product a × b is +0.03715. The mean of 5,000 bootstrap products
+is +0.0369. Both round to +0.037. The 95% percentile limits round to
+[0.010, 0.069] in Table 8 and Fig. 3. The archived numerical output gives
+[0.0100, 0.0690] to four decimals.
 
 Because `c′` remains significant and the indirect path carries a minority of the total
 effect, the pattern is **partial** mediation. The proportion is computed, not assumed.
 
 ### Reading the rounded figures
 
-Reported to three decimals, `c′ = 0.171` and `a·b = 0.037` sum to 0.208 while `c`
-rounds to 0.209. Each figure is rounded independently; the identity holds at full
-precision, not between rounded values. Manuscript Table 8 and Section 5.6 state this
-explicitly.
+The displayed values of `c′` (+0.171) and `a·b` (+0.037) sum to +0.208.
+Rounding the total directly gives +0.209. The decomposition holds before rounding,
+as stated in Section 5.6 and the caption of Fig. 3.
 
 ## A.6 Why `SA_index` is omitted from `MED_X`
 
@@ -170,10 +178,10 @@ added changes `c`, `a`, `b` and `c′` by **less than 0.0004**:
 
 | Path | without `SA_index` | with `SA_index` | change |
 |---|---|---|---|
-| `c` | 0.2086 | 0.2086 | < 0.0001 |
+| `c` | +0.2086 | +0.2086 | < 0.0001 |
 | `a` | −0.2124 | −0.2124 | < 0.0001 |
 | `b` | −0.1749 | −0.1753 | 0.0004 |
-| `c′` | 0.1715 | 0.1713 | 0.0002 |
+| `c′` | +0.1715 | +0.1713 | 0.0002 |
 
 `SA_index` is omitted to keep the control block interpretable, not because its
 inclusion would change any conclusion. The data-generating structure places `SA` in
@@ -249,9 +257,12 @@ is a ratio of average **absolute** correlations (Henseler, Ringle & Sarstedt 201
 `abs()` is now applied to every monotrait and heterotrait element before averaging.
 The arithmetic is otherwise unchanged.
 
-All entries are now finite and non-negative, ranging from 0.034 to 0.567. The maximum
-is unchanged at 0.567 (substantive digitalization with operational performance), so
-the discriminant-validity statement in the manuscript stands.
+All 21 distinct off-diagonal ratios are positive and range from 0.034 to 0.567.
+The largest ratio is for substantive digitalization and operational performance.
+Table 4b mirrors these ratios by construct name. The row maxima in Table 4 order
+are 0.327, 0.567, 0.123, 0.130, 0.064, 0.089 and 0.567. In this simulation,
+HTMT is a calibration check. The script computes HTMT and Cronbach’s alpha from
+the generated items, and CR and AVE from the prespecified loadings.
 
 ## A.8 Conditional slopes with a standardised interaction
 
@@ -262,8 +273,19 @@ the standardised product with respect to `ESG` therefore carries a `1/SD` factor
 ∂Ŷ/∂ESG = β_ESG + β_int · Myopia / SD(ESG×Myopia)
 ```
 
-With `SD = 0.9752` at seed 42, the conditional slopes for substantive digitalization
-are **+0.296** at −1 SD of myopia and **+0.033** at +1 SD, an attenuation of 89%.
-v2.0 omitted the divisor and reported +0.292 and +0.036 with 88%. Figure 2 and
-manuscript Section 5.3 use the corrected formula. `_simple_slope` takes the divisor
-as the `sd_product` argument.
+For Fig. 2, Model 2 holds the Individual Factor at its mean. Model 3 contains
+no ESG × Individual Factor interaction. Both panels use the population SD of
+the product (0.975218 at seed 42) and the unrounded estimates.
+
+| Panel | Interaction β | Low myopia (−1 SD) | High myopia (+1 SD) |
+|---|---:|---:|---:|
+| (a) Substantive digitalization, Model 2 | −0.128 | +0.296 | +0.032 |
+| (b) Strategic digitalization, Model 3 | +0.098 | −0.056 | +0.146 |
+
+The high-myopia slope in panel (a) is approximately +0.03245134. Rounding once
+to three decimals gives +0.032. The slopes in panel (a) imply an attenuation of
+about 89%. The two panels have different vertical scales. The common origin
+allows comparison of slopes and does not imply equal fitted intercepts.
+The earlier v2.0 implementation omitted the divisor and reported +0.292 and
++0.036. The current implementation uses the divisor. The manuscript figures
+are the numbered PDFs produced by `reproduce_presentation.py`.

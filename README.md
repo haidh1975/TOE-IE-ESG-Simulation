@@ -37,9 +37,9 @@ The simulation writes into `outputs/`. Keep the downloaded archive intact for co
 |---|---|
 | [Table 2 with medians](outputs/table2_with_medians.csv) | The script calculates medians from the unrounded standardized scores before formatting the table. |
 | [Figure 1](outputs/figures/Fig1.pdf) | Dashed arrows indicate moderation. H4 targets the ESG–substantive digitalization path. H1c runs through financing constraints. H5 was not estimated. |
-| [Figure 2](outputs/figures/Fig2.pdf) | The two panels show conditional slopes for substantive and strategic digitalization. The common legend sits below both panels. |
-| [Figure 3](outputs/figures/Fig3.pdf) | The indirect effect is 0.037. The 95% bootstrap percentile interval is [0.010, 0.069], as in Table 8. |
-| [Figure 4](outputs/figures/Fig4.pdf) | H1c and H2 overlap. Among the sample sizes examined, power for H3a first exceeds 0.80 at n = 4,000. |
+| [Figure 2](outputs/figures/Fig2.pdf) | From low to high myopia, the conditional slopes are +0.296 and +0.032 for substantive digitalization and −0.056 and +0.146 for strategic digitalization. The common legend sits below both panels. |
+| [Figure 3](outputs/figures/Fig3.pdf) | The indirect effect is +0.037. The 95% bootstrap percentile interval is [0.010, 0.069], as in Table 8. |
+| [Figure 4](outputs/figures/Fig4.pdf) | H1c (path a) and H2 overlap. Among the sample sizes examined, H3a first exceeds 0.80 at n = 4,000 (0.980). H3b remains below 0.80 at that size (0.673). |
 
 ## Supplementary packages
 
@@ -75,7 +75,7 @@ byte-for-byte against v2.0.
 | # | Problem in v2.0 | Fix in v2.1 |
 |---|---|---|
 | 1 | The total effect `c` was read from `M1_SubstDig_baseline`, which already contains `FC`. A path estimated while controlling for the mediator is not a total effect. The a-path model (`FC ~ ESG + SA_index + ROA + Leverage`) and the b/c′ model also carried different covariates, so `a`, `b`, `c` and `c′` were not mutually compatible. | All four paths now use one covariate set, `MED_X`, with `FC` excluded from the `c` equation and included in the `c′` equation. A third model, `M5c_SubstDig_total`, supplies `c`. The decomposition `c = c′ + a·b` now closes to machine precision (residual 2.2e-16). |
-| 2 | `_simple_slope` computed conditional slopes as `β_x ± β_int`. The interaction regressor is the **standardized** product `z(ESG×Myopia)`, so the derivative carries a `1/SD(raw product)` factor that was omitted. | The divisor is applied. With `SD = 0.9752`, the substantive-digitalization slopes are `+0.2957` and `+0.0325` (previously `+0.2924` and `+0.0357`). |
+| 2 | `_simple_slope` computed conditional slopes as `β_x ± β_int`. The interaction regressor is the **standardized** product `z(ESG×Myopia)`, so the derivative carries a `1/SD(raw product)` factor that was omitted. | The divisor is applied. With `SD = 0.9752`, the substantive-digitalization slopes are `+0.295653` and `+0.032451` (previously `+0.2924` and `+0.0357`). |
 | 3 | `SA_index` was described as a deterministic function of `lnSize` and `Age`. It is a deterministic function of `lnSize`, `lnSize²` and `Age`, so the three are not exactly collinear. | The comment states the real reason for omitting it: `R²(SA ~ lnSize + Age) = .995` and VIFs of 221, 148 and 81. Adding `SA_index` back moves `c`, `a`, `b` and `c′` by less than `.0004`, because `ESG` and `FC` have VIFs near 1. |
 
 Only four outputs move, all through the H1c path: `table8_indirect_effect.txt`,
